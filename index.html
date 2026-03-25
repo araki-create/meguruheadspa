@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>【公式】ヘッドスパサロン MEGURU | 頭から全身の巡りを整える</title>
+    
+    <!-- Google Fonts: Shippori Mincho for traditional/elegant Japanese typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        mincho: ['"Shippori Mincho"', 'serif'],
+                    },
+                    colors: {
+                        zen: {
+                            dark: '#0c0c0c',
+                            black: '#141414',
+                            gold: '#c4a661',
+                            goldHover: '#d8bd7c',
+                            text: '#d1d1d1',
+                            muted: '#8a8a8a',
+                            border: '#2a2a2a'
+                        }
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to bottom, rgba(12, 12, 12, 0.5), rgba(12, 12, 12, 1)), url('https://images.unsplash.com/photo-1616394584738-fc6e612e71c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')",
+                        'texture': "url('https://www.transparenttextures.com/patterns/stardust.png')"
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            background-color: #0c0c0c;
+            /* 微細なテクスチャで和紙のような質感を表現 */
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+        }
+        
+        /* 縦書き用クラス */
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+        }
+
+        /* スクロールアニメーション用クラス */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .fade-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0c0c0c;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c4a661;
+        }
+    </style>
+</head>
+<body class="font-mincho text-zen-text antialiased selection:bg-zen-gold selection:text-white">
+
+    <!-- Header Navigation -->
+    <header id="header" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent py-4">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+            <!-- Logo -->
+            <a href="#" class="text-2xl font-bold tracking-widest text-white flex items-center gap-2">
+                <span class="text-zen-gold">巡</span>
+                <span class="text-sm font-normal tracking-widest mt-1">-MEGURU-</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden md:flex items-center gap-8 text-sm tracking-wider">
+                <a href="#concept" class="hover:text-zen-gold transition-colors">想い</a>
+                <a href="#feature" class="hover:text-zen-gold transition-colors">こだわり</a>
+                <a href="#menu" class="hover:text-zen-gold transition-colors">お品書き</a>
+                <a href="#access" class="hover:text-zen-gold transition-colors">店舗案内</a>
+                <a href="#reserve" class="bg-zen-gold text-zen-dark px-6 py-2 rounded-sm hover:bg-zen-goldHover transition-colors font-medium">ご予約</a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-white focus:outline-none">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-zen-dark/95 backdrop-blur-sm z-40 hidden flex-col items-center justify-center gap-8 text-lg tracking-widest">
+            <button id="close-menu-btn" class="absolute top-6 right-6 text-white">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+            <a href="#concept" class="mobile-link hover:text-zen-gold">想い</a>
+            <a href="#feature" class="mobile-link hover:text-zen-gold">こだわり</a>
+            <a href="#menu" class="mobile-link hover:text-zen-gold">お品書き</a>
+            <a href="#access" class="mobile-link hover:text-zen-gold">店舗案内</a>
+            <a href="#reserve" class="mobile-link mt-4 text-zen-gold border border-zen-gold px-10 py-3 rounded-sm">ご予約</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-no-repeat bg-fixed">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="relative z-10 flex flex-col items-center md:flex-row md:justify-center gap-8 px-4 h-full py-32">
+            
+            <!-- 縦書きキャッチコピー (PC) -->
+            <div class="hidden md:flex gap-8 vertical-text h-[50vh] text-white">
+                <h2 class="text-3xl md:text-5xl leading-loose tracking-[0.3em] font-light">
+                    頭から、<span class="text-zen-gold">全身が巡る</span>。
+                </h2>
+                <p class="text-xl md:text-3xl leading-loose tracking-[0.3em] mt-12 font-light">
+                    深いリラックスと、心地よい目覚め。
+                </p>
+            </div>
+
+            <!-- 横書きキャッチコピー (SP) -->
+            <div class="md:hidden text-center text-white mt-20">
+                <p class="text-2xl tracking-[0.3em] font-light mb-4">深いリラックスと、心地よい目覚め。</p>
+                <h2 class="text-4xl tracking-[0.2em] font-light">頭から、<span class="text-zen-gold">全身が巡る</span>。</h2>
+            </div>
+            
+            <!-- 装飾線 -->
+            <div class="hidden md:block w-[1px] h-32 bg-zen-gold mx-12"></div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-xs tracking-widest text-zen-muted">SCROLL</span>
+            <div class="w-[1px] h-12 bg-zen-gold"></div>
+        </div>
+    </section>
+
+    <!-- Concept Section -->
+    <section id="concept" class="py-24 md:py-32 relative overflow-hidden">
+        <div class="max-w-6xl mx-auto px-6 md:px-12">
+            <div class="flex flex-col md:flex-row gap-16 items-center">
+                <div class="w-full md:w-1/2 fade-up relative">
+                    <img src="https://images.unsplash.com/photo-1544161514-3532c2865955?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="ヘッドスパ施術風景" class="w-full h-[500px] object-cover rounded-sm grayscale-[20%] opacity-90">
+                    <div class="absolute -bottom-6 -right-6 w-32 h-32 border border-zen-gold z-[-1]"></div>
+                </div>
+                <div class="w-full md:w-1/2 fade-up md:pl-10">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-[1px] bg-zen-gold"></div>
+                        <span class="text-zen-gold text-sm tracking-widest uppercase">Concept</span>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl text-white mb-8 tracking-wider leading-relaxed">
+                        滞りを解き放ち、<br>
+                        本来の「巡る」身体へ。
+                    </h2>
+                    <div class="space-y-6 text-sm md:text-base tracking-widest leading-loose text-zen-muted">
+                        <p>
+                            日々のデスクワークやスマホの使いすぎによる、首肩のコリ、眼精疲労、そして頭の重だるさ。<br>
+                            「MEGURU」は、頭部からのアプローチで全身の巡りを整えるヘッドスパサロンです。
+                        </p>
+                        <p>
+                            熟練のセラピストによる、筋膜に深くアプローチする独自のドライヘッドスパ技術で、頭蓋骨に張り付いた筋肉をゆっくりとほぐしていきます。<br>
+                            滞っていた血流やリンパが巡り出し、思わず眠りに落ちてしまう心地よさ。
+                        </p>
+                        <p>
+                            施術後は、視界がパッと明るくなり、頭が羽が生えたように軽く感じられるはずです。<br>
+                            心身のバランスを整え、明日への活力をチャージする特別な時間をお過ごしください。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="feature" class="py-24 md:py-32 bg-zen-black relative">
+        <div class="max-w-6xl mx-auto px-6 md:px-12">
+            <div class="text-center mb-16 fade-up">
+                <h2 class="text-3xl md:text-4xl text-white tracking-widest mb-4">当店のみっつの<span class="text-zen-gold">こだわり</span></h2>
+                <p class="text-zen-muted tracking-widest text-sm">Features</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Feature 1 -->
+                <div class="fade-up flex flex-col items-center text-center group">
+                    <div class="w-24 h-24 rounded-full border border-zen-border flex items-center justify-center mb-6 group-hover:border-zen-gold transition-colors duration-500 relative overflow-hidden">
+                        <i data-lucide="brain" class="w-10 h-10 text-zen-gold"></i>
+                    </div>
+                    <h3 class="text-xl text-white mb-4 tracking-widest">独自の深層頭筋膜リリース</h3>
+                    <p class="text-sm text-zen-muted leading-loose tracking-wider">
+                        頭皮の表面を摩擦するのではなく、奥の筋膜を捉えてじんわりと引き上げる独自手技。ガチガチに固まった頭皮を柔らかくし、脳の疲労を和らげます。
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="fade-up flex flex-col items-center text-center group" style="transition-delay: 100ms;">
+                    <div class="w-24 h-24 rounded-full border border-zen-border flex items-center justify-center mb-6 group-hover:border-zen-gold transition-colors duration-500">
+                        <i data-lucide="sparkles" class="w-10 h-10 text-zen-gold"></i>
+                    </div>
+                    <h3 class="text-xl text-white mb-4 tracking-widest">自律神経と睡眠のケア</h3>
+                    <p class="text-sm text-zen-muted leading-loose tracking-wider">
+                        頭のツボを的確に刺激することで副交感神経を優位にし、深いリラクゼーション状態へ。その日の夜の「睡眠の質」が劇的に変わるのを実感いただけます。
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="fade-up flex flex-col items-center text-center group" style="transition-delay: 200ms;">
+                    <div class="w-24 h-24 rounded-full border border-zen-border flex items-center justify-center mb-6 group-hover:border-zen-gold transition-colors duration-500">
+                        <i data-lucide="moon" class="w-10 h-10 text-zen-gold"></i>
+                    </div>
+                    <h3 class="text-xl text-white mb-4 tracking-widest">五感を癒す和の空間</h3>
+                    <p class="text-sm text-zen-muted leading-loose tracking-wider">
+                        ダウンライトの落ち着いた完全個室。心地よいヒーリングミュージックと、心を鎮めるアロマの香りで、日常のストレスから完全に切り離された空間を提供します。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section (Hotpepper Style Information) -->
+    <section id="menu" class="py-24 md:py-32 relative">
+        <div class="max-w-4xl mx-auto px-6 md:px-12">
+            <div class="flex flex-col items-center mb-16 fade-up">
+                <span class="text-zen-gold text-sm tracking-widest uppercase mb-2">Menu & Price</span>
+                <h2 class="text-3xl md:text-4xl text-white tracking-widest">お品書き</h2>
+                <div class="w-12 h-[1px] bg-zen-gold mt-6"></div>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Course 1 -->
+                <div class="fade-up border border-zen-border bg-zen-black/50 p-6 md:p-8 hover:border-zen-gold/50 transition-colors duration-300">
+                    <div class="flex flex-col md:flex-row justify-between md:items-end mb-4 gap-4">
+                        <div>
+                            <span class="bg-zen-border text-xs px-2 py-1 tracking-wider mb-3 inline-block">人気No.1</span>
+                            <h3 class="text-xl md:text-2xl text-white tracking-wider font-medium">【極上の寝落ち体験】ドライヘッドスパ 60分</h3>
+                        </div>
+                        <div class="text-zen-gold text-2xl tracking-wider">¥6,600</div>
+                    </div>
+                    <p class="text-sm text-zen-muted leading-loose tracking-wider mb-4">
+                        MEGURUの基本となる全身の巡りを良くするスタンダードコース。頭皮から首、肩にかけての筋膜をしっかりほぐし、深いリラクゼーションへと導きます。
+                    </p>
+                    <div class="text-xs text-zen-muted/70 tracking-wider">
+                        施術の流れ：カウンセリング → ドライヘッドスパ(首・肩周り含む) → アフターティー
+                    </div>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="fade-up border border-zen-border bg-zen-black/50 p-6 md:p-8 hover:border-zen-gold/50 transition-colors duration-300" style="transition-delay: 100ms;">
+                    <div class="flex flex-col md:flex-row justify-between md:items-end mb-4 gap-4">
+                        <div>
+                            <span class="bg-zen-border text-xs px-2 py-1 tracking-wider mb-3 inline-block text-zen-gold">ご褒美ケア</span>
+                            <h3 class="text-xl md:text-2xl text-white tracking-wider font-medium">【眼精疲労・首肩こり撃退】ドライヘッドスパ 90分</h3>
+                        </div>
+                        <div class="text-zen-gold text-2xl tracking-wider">¥9,900</div>
+                    </div>
+                    <p class="text-sm text-zen-muted leading-loose tracking-wider mb-4">
+                        慢性的な疲労感や重い眼精疲労、首肩の辛いコリにお悩みの方へ。デコルテや腕までしっかりほぐす、満足度の高いロングコースです。
+                    </p>
+                    <div class="text-xs text-zen-muted/70 tracking-wider">
+                        施術の流れ：カウンセリング → ドライヘッドスパ → 首肩・デコルテ・腕ほぐし → ホットアイケア → アフターティー
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="fade-up border border-zen-border bg-zen-black/50 p-6 md:p-8 hover:border-zen-gold/50 transition-colors duration-300" style="transition-delay: 200ms;">
+                    <div class="flex flex-col md:flex-row justify-between md:items-end mb-4 gap-4">
+                        <div>
+                            <h3 class="text-xl md:text-2xl text-white tracking-wider font-medium">【隙間時間にリフレッシュ】クイックヘッドスパ 45分</h3>
+                        </div>
+                        <div class="text-zen-gold text-2xl tracking-wider">¥5,000</div>
+                    </div>
+                    <p class="text-sm text-zen-muted leading-loose tracking-wider mb-4">
+                        お仕事帰りや予定の合間に、サクッと疲れを取りたい方へ。頭皮をメインに集中的にほぐし、短時間で頭と視界をクリアにします。
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-12 text-center fade-up">
+                <a href="#" class="inline-flex items-center gap-2 text-zen-gold hover:text-white transition-colors tracking-widest text-sm border-b border-zen-gold pb-1">
+                    全てのメニューを見る <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Information / Access Section -->
+    <section id="access" class="py-24 md:py-32 bg-zen-black relative">
+        <div class="max-w-6xl mx-auto px-6 md:px-12">
+            <div class="flex flex-col lg:flex-row gap-16">
+                <!-- Info -->
+                <div class="w-full lg:w-1/3 fade-up">
+                    <div class="mb-10">
+                        <span class="text-zen-gold text-sm tracking-widest uppercase mb-2 block">Information</span>
+                        <h2 class="text-3xl text-white tracking-widest">店舗案内</h2>
+                    </div>
+
+                    <div class="space-y-6 text-sm tracking-widest text-zen-muted">
+                        <div>
+                            <p class="text-white mb-1">店舗名</p>
+                            <p>ヘッドスパサロン MEGURU</p>
+                        </div>
+                        <div class="w-full h-[1px] bg-zen-border"></div>
+                        <div>
+                            <p class="text-white mb-1">住所</p>
+                            <p>〒150-0000<br>東京都渋谷区〇〇X-X-X<br>〇〇ビル 3F</p>
+                        </div>
+                        <div class="w-full h-[1px] bg-zen-border"></div>
+                        <div>
+                            <p class="text-white mb-1">営業時間</p>
+                            <p>10:00 - 22:00 (最終受付 21:00)</p>
+                        </div>
+                        <div class="w-full h-[1px] bg-zen-border"></div>
+                        <div>
+                            <p class="text-white mb-1">定休日</p>
+                            <p>不定休</p>
+                        </div>
+                        <div class="w-full h-[1px] bg-zen-border"></div>
+                        <div>
+                            <p class="text-white mb-1">お電話</p>
+                            <p class="text-lg text-zen-gold">03-XXXX-XXXX</p>
+                            <p class="text-xs mt-1">※施術中は電話に出られない場合がございます。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map Placeholder -->
+                <div class="w-full lg:w-2/3 fade-up h-[400px] lg:h-auto border border-zen-border relative group overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1560624052-449f5ddf0c31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="店舗外観・内観イメージ" class="w-full h-full object-cover opacity-60 group-hover:opacity-40 transition-opacity duration-500 grayscale-[30%]">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <a href="#" class="bg-zen-dark/80 border border-zen-gold text-white px-8 py-4 tracking-widest hover:bg-zen-gold hover:text-zen-dark transition-all duration-300 flex items-center gap-2 backdrop-blur-sm">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            Google Mapで見る
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation CTA Section -->
+    <section id="reserve" class="py-32 relative text-center border-t border-zen-border">
+        <!-- 背景装飾 -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-zen-gold/5 rounded-full blur-3xl z-0"></div>
+        
+        <div class="relative z-10 max-w-2xl mx-auto px-6 fade-up">
+            <h2 class="text-3xl md:text-4xl text-white tracking-widest mb-6">ご予約・空き状況</h2>
+            <p class="text-zen-muted tracking-widest leading-loose text-sm mb-12">
+                当サロンは完全予約制となっております。<br>
+                以下のボタンより、24時間オンライン予約が可能です。
+            </p>
+            <a href="#" class="inline-block bg-zen-gold text-zen-dark text-lg px-12 py-5 rounded-sm hover:bg-white transition-colors duration-300 font-medium tracking-widest shadow-[0_0_30px_rgba(196,166,97,0.2)]">
+                ホットペッパービューティーで予約する
+            </a>
+            <p class="mt-8 text-xs text-zen-muted tracking-widest">
+                ※公式LINEからのご予約・お問い合わせも承っております。
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-zen-black py-12 border-t border-zen-border">
+        <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-xl font-bold tracking-widest text-white flex items-center gap-2">
+                <span class="text-zen-gold">巡</span>
+                <span class="text-xs font-normal tracking-widest mt-1">-MEGURU-</span>
+            </div>
+            
+            <div class="flex gap-6 text-zen-muted">
+                <a href="#" class="hover:text-zen-gold transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+                <a href="#" class="hover:text-zen-gold transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+            </div>
+
+            <div class="text-xs text-zen-muted tracking-wider">
+                &copy; 2024 Head Spa MEGURU All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('bg-zen-dark/95', 'backdrop-blur-md', 'shadow-lg');
+                header.classList.remove('bg-transparent', 'py-4');
+                header.classList.add('py-3');
+            } else {
+                header.classList.remove('bg-zen-dark/95', 'backdrop-blur-md', 'shadow-lg');
+                header.classList.add('bg-transparent', 'py-4');
+                header.classList.remove('py-3');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            document.body.classList.toggle('overflow-hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Scroll Reveal Animation (Intersection Observer)
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target); // 一度表示されたら監視を解除
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-up').forEach((elem) => {
+            observer.observe(elem);
+        });
+    </script>
+</body>
+</html>
